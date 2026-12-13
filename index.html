@@ -23,9 +23,11 @@
   <p>홈 화면에 추가하면 이 아이콘으로 바로 열 수 있어요</p>
 </main>
 <script>
-  // 홈 화면 앱으로 열었을 때만 바로 넘어가고, 크롬에서 처음 열면 홈 화면에 추가할 수 있게 머문다
-  if (/[?&]home=1/.test(location.search) || window.matchMedia('(display-mode: standalone)').matches || navigator.standalone) {
-    location.replace(document.getElementById('go').href);
+  // 처음 한 번만 이 페이지를 보여 주고(홈 화면에 추가용), 그다음부터는 언제 열어도 바로 제작소로 넘어간다
+  var go = document.getElementById('go').href, seen = false;
+  try { seen = localStorage.getItem('room3-seen') === '1'; localStorage.setItem('room3-seen', '1'); } catch (e) {}
+  if (seen || /[?&]home=1/.test(location.search) || window.matchMedia('(display-mode: standalone)').matches || navigator.standalone) {
+    location.replace(go);
   }
 </script>
 </body>
