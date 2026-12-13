@@ -24,7 +24,7 @@
 </main>
 <script>
   // 홈 화면 앱으로 열었을 때만 바로 넘어가고, 크롬에서 처음 열면 홈 화면에 추가할 수 있게 머문다
-  if (window.matchMedia('(display-mode: standalone)').matches || navigator.standalone) {
+  if (/[?&]home=1/.test(location.search) || window.matchMedia('(display-mode: standalone)').matches || navigator.standalone) {
     location.replace(document.getElementById('go').href);
   }
 </script>

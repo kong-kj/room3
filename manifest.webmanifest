@@ -1,7 +1,7 @@
 {
   "name": "3번방 제작소",
   "short_name": "3번방",
-  "start_url": "./",
+  "start_url": "./?home=1",
   "scope": "./",
   "display": "standalone",
   "background_color": "#120c18",
